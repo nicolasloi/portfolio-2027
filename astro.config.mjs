@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Fully static site: `npm run build` outputs the dist/ folder, to upload as is to the hosting.
+// Fully static site: `pnpm build` outputs the dist/ folder, to upload as is to the hosting.
 export default defineConfig({
   site: 'https://nicolasloison.ch',
   trailingSlash: 'always',

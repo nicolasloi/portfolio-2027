@@ -28,27 +28,28 @@ The portfolio of Nicolas Loison, fullstack web developer in Lausanne, Switzerlan
 | Styles | Plain CSS, one file, inlined in the HTML at build time |
 | Scripts | Vanilla JavaScript (canvas and SVG) |
 | Fonts | Archivo, Inter Tight and DM Mono via [Fontsource](https://fontsource.org) |
+| Tooling | Node.js 24, pnpm |
 | Hosting | Infomaniak, Apache shared hosting |
 
 ## Getting started
 
-Requires [Node.js](https://nodejs.org) 22 or later.
+Requires [Node.js](https://nodejs.org) 24 or later and [pnpm](https://pnpm.io). The install fails on an older Node version.
 
 ```bash
-npm install
+pnpm install
 ```
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
 The site then runs on `http://localhost:4321`.
 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Development server with hot reload |
-| `npm run build` | Builds the site into `dist/` |
-| `npm run preview` | Serves `dist/` locally to check the build |
+| `pnpm dev` | Development server with hot reload |
+| `pnpm build` | Builds the site into `dist/` |
+| `pnpm preview` | Serves `dist/` locally to check the build |
 
 ## Project structure
 
@@ -83,7 +84,7 @@ The project colour becomes the colour of the site on hover, so pick a light one:
 
 The site is deployed on Infomaniak shared hosting.
 
-1. Run `npm run build`.
+1. Run `pnpm build`.
 2. Upload **the content** of `dist/` to the root of the site over SFTP, hidden files included (the `.htaccess` is one of them).
 3. Enable the SSL certificate in the Infomaniak manager.
 
