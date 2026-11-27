@@ -1,0 +1,87 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/inter-tight';
+import '@fontsource/dm-mono/400.css';
+import '../styles/global.css';
+import { content, site, type Lang } from '../content';
+
+interface Props { lang: Lang; title?: string; description?: string; noindex?: boolean; paths?: { fr: string; en: string } }
+const { lang, title, description, noindex = false, paths = { fr: content.fr.path, en: content.en.path } } = Astro.props;
+const t = content[lang];
+const canonical = new URL(noindex ? Astro.url.pathname : paths[lang], site.url).href;
+const pageTitle = title ? `${title} · ${site.name}` : t.title;
+const pageDescription = description ?? t.description;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${site.url}/#nicolas`,
+      name: site.name,
+      jobTitle: t.jobTitle,
+      url: `${site.url}/`,
+      email: `mailto:${site.email}`,
+      image: `${site.url}/og.png`,
+      address: { '@type': 'PostalAddress', addressLocality: 'Lausanne', addressRegion: 'VD', addressCountry: 'CH' },
+      knowsAbout: ['Laravel', 'Filament', 'Nuxt', 'SEO'],
+      knowsLanguage: ['fr', 'en'],
+      sameAs: [site.linkedin, site.github],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#site`,
+      url: `${site.url}/`,
+      name: site.name,
+      inLanguage: ['fr-CH', 'en'],
+      publisher: { '@id': `${site.url}/#nicolas` },
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    {noindex ? <meta name="robots" content="noindex" /> : (
+      <>
+        <link rel="canonical" href={canonical} />
+        <link rel="alternate" hreflang="fr" href={new URL(paths.fr, site.url).href} />
+        <link rel="alternate" hreflang="en" href={new URL(paths.en, site.url).href} />
+        <link rel="alternate" hreflang="x-default" href={new URL(paths.fr, site.url).href} />
+      </>
+    )}
+    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="color-scheme" content="dark" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${site.url}/og.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={t.locale} />
+    <meta property="og:locale:alternate" content={lang === 'fr' ? 'en_US' : 'fr_CH'} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <svg width="0" height="0" class="defs" aria-hidden="true">
+      <symbol id="nl" viewBox="0 0 64 64"><path fill="currentColor" d="M8 8H20L30 29.8V8H42V44H52.5L58 56H30L20 34.2V56H8Z" /></symbol>
+    </svg>
+    <slot />
+  </body>
+</html>

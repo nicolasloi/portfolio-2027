@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { content } from '../content';
+const t = content.fr;
+---
+<Base lang="fr" title={t.notFound.title} noindex>
+  <main class="wrap notfound">
+    <a href="/" class="mark" aria-label={t.home}><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#nl"></use></svg></a>
+    <h1>404</h1>
+    <p class="lead">{t.notFound.text}</p>
+    <a class="btn primary big" href="/">{t.notFound.back} <span aria-hidden="true">→</span></a>
+  </main>
+</Base>

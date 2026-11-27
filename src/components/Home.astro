@@ -1,0 +1,128 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from './Footer.astro';
+import { content, site, type Lang } from '../content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang];
+const [first, last] = site.name.split(' ');
+const two = (n: number) => String(n + 1).padStart(2, '0');
+const marquee = [...t.marquee, ...t.marquee];
+---
+<Base lang={lang}>
+  <!-- Décors pilotés par le script : fond du hero, avion, monogramme, rail -->
+  <canvas id="field" aria-hidden="true"></canvas>
+  <svg id="sky" aria-hidden="true">
+    <path class="geo" id="flight"></path>
+    <path id="tail"></path>
+    <g id="plane" style="opacity:0"><g class="bob">
+      <path class="w2" d="M-34,-17 L36,0 L-12,3 Z"></path>
+      <path class="w3" d="M-12,3 L-17,19 L-3,7 Z"></path>
+      <path class="w1" d="M-34,15 L36,0 L-12,3 L-3,7 Z"></path>
+    </g></g>
+  </svg>
+  <svg id="mono" viewBox="0 0 64 64" aria-hidden="true">
+    <polygon points="8,8 20,8 20,56 8,56"></polygon>
+    <polygon points="8,8 20,8 42,56 30,56"></polygon>
+    <polygon points="30,8 42,8 42,56 30,56"></polygon>
+    <polygon points="42,44 52.5,44 58,56 42,56"></polygon>
+  </svg>
+  <div class="rail" aria-hidden="true">
+    <a href="#top" tabindex="-1" class="on"></a>
+    <a href="#about" tabindex="-1"></a>
+    <a href="#work" tabindex="-1"></a>
+    <a href="#contact" tabindex="-1"></a>
+  </div>
+
+  <div class="wrap" id="top">
+    <header class="site">
+      <a href={t.path} class="mark" aria-label={t.home}><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#nl"></use></svg></a>
+      <nav aria-label={t.nav.label}>
+        <a href="#about" class="hide-s">{t.nav.about}</a>
+        <a href="#work">{t.nav.work}</a>
+        <a href="#contact">{t.nav.contact}</a>
+        <ul class="lang" aria-label={t.nav.lang}>
+          <li><a href="/" lang="fr" hreflang="fr" aria-current={lang === 'fr' ? 'true' : undefined}>FR</a></li>
+          <li><a href="/en/" lang="en" hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a></li>
+        </ul>
+      </nav>
+    </header>
+  </div>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="hero">
+        <h1>
+          <span class="sr">{t.hero.h1}</span>
+          {[first, last].map((word) => (
+            <span class="line" aria-hidden="true">{[...word].map((ch, i) => <span class="l"><span class="li" style={`--i:${i}`}>{ch}</span></span>)}</span>
+          ))}
+        </h1>
+        <div class="hero-bottom">
+          <p class="pitch">{t.hero.pitch.map((part, i) => (i % 2 ? <strong>{part}</strong> : part))}</p>
+          <div class="hero-side">
+            <a class="hero-cta" href="#contact"><span>{t.hero.cta}</span><span class="arr" aria-hidden="true">→</span></a>
+            <p class="meta label"><span class="avail">{t.hero.available}</span> · {t.hero.place} · <span id="clock">--:--</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div>{marquee.map((word) => <>{word} <i>✦</i> </>)}</div>
+    </div>
+
+    <div class="wrap">
+      <section id="about" aria-labelledby="t-about">
+        <div class="sec-head"><h2 id="t-about" class="label">{t.about.title}</h2><span class="label">{t.about.place}</span></div>
+        <p class="statement">{t.about.statement.split(' ').map((w) => <><span>{w}</span>{' '}</>)}</p>
+        <div class="about-grid">
+          <div class="prose">{t.about.paragraphs.map((p) => <p>{p}</p>)}</div>
+          <div><h3>{t.about.services.title}</h3><ul>{t.about.services.items.map((item) => <li>{item}</li>)}</ul></div>
+        </div>
+      </section>
+
+      <section id="work" class="reveal" aria-labelledby="t-work">
+        <div class="sec-head"><h2 id="t-work">{t.work.title}</h2><span class="label">{t.work.count}</span></div>
+        <ul class="accs">
+          {t.work.items.map((p, i) => (
+            <li class="acc" data-c={p.color}>
+              <h3>
+                <button class="head" type="button" aria-expanded="false" aria-controls={`p-${i}`}>
+                  <span class="label" aria-hidden="true">{two(i)}</span>
+                  <span class="name">{p.name}</span>
+                  <span class="label ctx">{p.context}</span>
+                  <span class="plus" aria-hidden="true">+</span>
+                </button>
+              </h3>
+              <div class="body" id={`p-${i}`}><div><div class="inner">
+                <p>{p.text}</p>
+                <span class="label">{p.stack}</span>
+                <a class="visit" href={p.url} rel="noopener" aria-label={p.visitLabel}>{t.work.visit} ↗</a>
+              </div></div></div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="contact" class="contact reveal" aria-labelledby="t-contact">
+        <h2 id="t-contact" class="label">{t.contact.title}</h2>
+        <p class="lead">{t.contact.lead}</p>
+        <a class="cta-big" href={`mailto:${site.email}`} aria-label={`${t.contact.ctaLabel} ${site.email}`}>
+          <span>{t.contact.cta}</span><span class="arr" aria-hidden="true">→</span>
+        </a>
+        <div class="contact-foot">
+          <div class="addr">
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <button class="label copy" id="copy" type="button" data-email={site.email} data-done={t.contact.copied}>{t.contact.copy}</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <Footer lang={lang} />
+
+  <script>import '../scripts/main.js';</script>
+</Base>

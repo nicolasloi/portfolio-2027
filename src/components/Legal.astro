@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from './Footer.astro';
+import { content, type Lang } from '../content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = content[lang];
+const paths = { fr: content.fr.legal.path, en: content.en.legal.path };
+---
+<Base lang={lang} title={t.legal.title} description={t.legal.description} paths={paths}>
+  <div class="wrap" id="top">
+    <header class="site">
+      <a href={t.path} class="mark" aria-label={t.home}><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#nl"></use></svg></a>
+      <nav aria-label={t.nav.label}>
+        <a href={t.path}>{t.legal.back}</a>
+        <ul class="lang" aria-label={t.nav.lang}>
+          <li><a href={paths.fr} lang="fr" hreflang="fr" aria-current={lang === 'fr' ? 'true' : undefined}>FR</a></li>
+          <li><a href={paths.en} lang="en" hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a></li>
+        </ul>
+      </nav>
+    </header>
+  </div>
+
+  <main id="main" class="wrap legal">
+    <h1>{t.legal.title}</h1>
+    <div class="legal-body">
+      {t.legal.sections.map((section) => (
+        <section>
+          <h2 class="label">{section.title}</h2>
+          <div>{section.text.map((p) => <p>{p}</p>)}</div>
+        </section>
+      ))}
+      <p class="label">{t.legal.updated}</p>
+    </div>
+  </main>
+
+  <Footer lang={lang} home={false} />
+</Base>
