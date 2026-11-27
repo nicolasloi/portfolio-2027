@@ -1,4 +1,4 @@
-// Animations du site. Tout est décoratif : sans ce script, le contenu reste lisible et utilisable.
+// Site animations. Everything here is decorative: without this script, the content stays readable and usable.
 
 const root = document.documentElement;
 const $ = (s) => document.querySelector(s);
@@ -13,13 +13,13 @@ const BASE = '#4d9fff';
 let vw = innerWidth;
 let vh = innerHeight;
 
-/* ---- La couleur d'accent suit le projet survolé ---- */
+/* ---- The accent colour follows the hovered project ---- */
 let targetRgb = hexToRgb(BASE);
 const rgb = [...targetRgb];
 const setAccent = (hex) => { root.style.setProperty('--accent', hex); targetRgb = hexToRgb(hex); };
 
-/* ---- Accordéon des projets : un seul ouvert à la fois, au clic, au survol (souris) ou au clavier.
-   La couleur suit le projet survolé, sinon celui qui a le focus, sinon celui qui est ouvert. ---- */
+/* ---- Work accordion: only one row open at a time, by click, hover (mouse) or keyboard.
+   The colour follows the hovered project, else the focused one, else the open one. ---- */
 const rows = $$('.acc');
 const syncAccent = () => {
   const row = rows.find((r) => r.classList.contains('hov')) ?? rows.find((r) => r.querySelector(':focus-visible')) ?? rows.find((r) => r.classList.contains('open'));
@@ -37,14 +37,14 @@ rows.forEach((row) => {
     head.setAttribute('aria-expanded', String(row.classList.toggle('open')));
     syncAccent();
   });
-  // Le survol ne compte que pour la souris : au doigt, il resterait collé après le tap.
+  // Hover only counts for a mouse: on touch it would stay stuck after the tap.
   row.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; closeOthers(row); row.classList.add('hov'); syncAccent(); });
   row.addEventListener('pointerleave', () => { row.classList.remove('hov'); syncAccent(); });
   row.addEventListener('focusin', () => { closeOthers(row); syncAccent(); });
   row.addEventListener('focusout', () => setTimeout(syncAccent));
 });
 
-/* ---- Nom : la graisse des lettres réagit au curseur. Chaque lettre garde une largeur fixe. ---- */
+/* ---- Name: the weight of the letters reacts to the cursor. Each letter keeps a fixed width. ---- */
 const h1 = $('h1');
 const letters = $$('.l');
 function lockLetters() {
@@ -55,7 +55,7 @@ function lockLetters() {
 }
 document.fonts.ready.then(lockLetters);
 
-/* ---- Fond du hero : des traits qui s'orientent vers le curseur ---- */
+/* ---- Hero background: strokes that point towards the cursor ---- */
 const canvas = $('#field');
 const ctx = canvas.getContext('2d');
 let W = 0, H = 0, mx = 0, my = 0, px = 0, py = 0, moved = false, heroVisible = true, drawing = false;
@@ -110,16 +110,16 @@ addEventListener('pointermove', (e) => {
   }
 }, { passive: true });
 
-/* ---- Avion : il arrive avec le gros CTA, tourne autour, puis se plante dans le footer ----
-   Le crash se déclenche quand le nez touche réellement le bord du footer. */
+/* ---- Plane: it shows up with the big CTA, flies down, then crashes into the footer ----
+   The crash fires when the nose actually touches the edge of the footer. */
 const sky = $('#sky'), flight = $('#flight'), tail = $('#tail'), plane = $('#plane'), footer = $('#footer');
 let flightLen = 1, flightStart = 0, flightEnd = 1, progress = 0, hit = null;
 function buildFlight() {
   vw = innerWidth; vh = innerHeight;
   sky.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
   const P = (x, y) => `${(x * vw).toFixed(1)},${(y * vh).toFixed(1)}`;
-  // Il arrive par le haut et descend en une seule courbe jusque sous l'écran.
-  // Le footer monte à sa rencontre : le crash a lieu là où ils se croisent.
+  // It comes in from the top and goes down in a single curve to below the screen.
+  // The footer rises to meet it: the crash happens where they cross.
   const d = `M${P(0.7, -0.14)}C${P(0.92, 0.08)} ${P(0.5, 0.26)} ${P(0.6, 0.48)}C${P(0.68, 0.66)} ${P(0.8, 0.82)} ${P(0.76, 1.12)}`;
   flight.setAttribute('d', d);
   tail.setAttribute('d', d);
@@ -172,10 +172,10 @@ function flyPlane() {
   return Math.abs(target - progress) > 0.0005;
 }
 
-/* ---- Monogramme : les quatre pièces du logo dérivent, puis s'assemblent avant le contact ---- */
+/* ---- Monogram: the four pieces of the logo drift, then assemble before the contact section ---- */
 const mono = $('#mono');
 const pieces = [...mono.querySelectorAll('polygon')];
-const scatter = [[-38, -22, -50], [16, 30, 75], [42, -30, 40], [30, 26, -110]]; // dx, dy, rotation de départ
+const scatter = [[-38, -22, -50], [16, 30, 75], [42, -30, 40], [30, 26, -110]]; // dx, dy, starting rotation
 let assembled = 0;
 function moveMonogram() {
   const target = clamp(scrollY / Math.max(1, flightStart - vh * 0.35));
@@ -190,7 +190,7 @@ function moveMonogram() {
   return Math.abs(target - assembled) > 0.0005;
 }
 
-/* ---- Rail de sections + phrase d'« À propos » qui s'allume mot à mot ---- */
+/* ---- Section rail + the About statement lighting up word by word ---- */
 const sections = [$('.hero'), $('#about'), $('#work'), $('#contact')];
 const ticks = $$('.rail a');
 const statement = $('.statement');
@@ -205,7 +205,7 @@ function updateReading() {
   words.forEach((w, i) => { w.style.opacity = 0.15 + clamp(t * words.length * 1.15 - i) * 0.85; });
 }
 
-/* ---- Boucle : ne tourne que pendant le scroll, le temps que les mouvements se posent ---- */
+/* ---- Loop: only runs while scrolling, until the movements settle ---- */
 let ticking = false;
 function frame() {
   ticking = false;
@@ -223,7 +223,7 @@ addEventListener('scroll', kick, { passive: true });
 addEventListener('resize', () => { sizeField(); buildFlight(); lockLetters(); kick(); });
 new ResizeObserver(() => { buildFlight(); kick(); }).observe(document.body);
 
-/* ---- Divers ---- */
+/* ---- Misc ---- */
 const io = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add('in')), { threshold: 0.08 });
 $$('.reveal').forEach((el) => io.observe(el));
 

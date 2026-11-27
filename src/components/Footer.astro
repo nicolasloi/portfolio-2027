@@ -4,7 +4,7 @@ import { content, site, type Lang } from '../content';
 interface Props { lang: Lang; home?: boolean }
 const { lang, home = true } = Astro.props;
 const t = content[lang];
-const base = home ? '' : t.path; // sur la page légale, les ancres renvoient vers l'accueil
+const base = home ? '' : t.path; // on the legal page, anchors point back to the home page
 ---
 <footer id="footer">
   <div class="inner">

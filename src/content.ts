@@ -1,5 +1,5 @@
-// context : 'Marvelous Digital' pour un projet fait en agence, 'Freelance' pour un projet fait à mon compte.
-// Tous les textes du site, dans les deux langues. C'est le seul fichier à modifier pour changer un texte.
+// context: 'Marvelous Digital' for agency work, 'Freelance' for work done on my own.
+// All the copy of the site, in both languages. This is the only file to edit to change a text.
 
 export const site = {
   url: 'https://nicolasloison.ch',
