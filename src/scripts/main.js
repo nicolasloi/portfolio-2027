@@ -210,7 +210,7 @@ function updateReading() {
   if (index !== current) { current = index; ticks.forEach((tick, i) => tick.classList.toggle('on', i === index)); }
   const rect = statement.getBoundingClientRect();
   const t = clamp((vh * 0.88 - rect.top) / (vh * 0.5 + rect.height));
-  words.forEach((w, i) => { w.style.opacity = 0.15 + clamp(t * words.length * 1.15 - i) * 0.85; });
+  words.forEach((w, i) => { w.style.opacity = 0.4 + clamp(t * words.length * 1.15 - i) * 0.6; });
 }
 
 /* ---- Loop: only runs while scrolling, until the movements settle ---- */
