@@ -7,6 +7,8 @@ export const site = {
   email: 'contact@nicolasloison.ch',
   linkedin: 'https://www.linkedin.com/in/nicolas-loison/',
   github: 'https://github.com/nicolasloi',
+  // Self-hosted, cookieless analytics. siteId is the ID shown in Matomo → Administration → Websites.
+  matomo: { url: 'https://stats.nicolasloison.ch/', siteId: '1' },
 };
 
 export type Lang = 'fr' | 'en';

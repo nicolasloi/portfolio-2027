@@ -76,6 +76,21 @@ const jsonLd = {
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline>document.documentElement.classList.add('js');</script>
+    {/* Matomo, without cookies. Only in the production build, so local visits are not counted. */}
+    {import.meta.env.PROD && (
+      <script is:inline define:vars={{ matomo: site.matomo }}>
+        var _paq = (window._paq = window._paq || []);
+        _paq.push(['disableCookies']);
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
+        _paq.push(['setTrackerUrl', matomo.url + 'matomo.php']);
+        _paq.push(['setSiteId', matomo.siteId]);
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = matomo.url + 'matomo.js';
+        document.head.appendChild(s);
+      </script>
+    )}
   </head>
   <body>
     <a class="skip" href="#main">{t.skip}</a>
