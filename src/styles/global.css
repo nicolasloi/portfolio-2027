@@ -206,11 +206,17 @@ footer.crashed .shard { animation: burst .85s cubic-bezier(.15, .7, .3, 1) both;
   nav { gap: 18px; }
   nav .hide-s, .rail { display: none; }
   .acc .head { grid-template-columns: 1fr 30px; }
+  .acc .head { row-gap: 8px; }
   .acc .head > .label { display: none; }
+  .acc .head > .ctx { display: block; grid-column: 1; grid-row: 2; }
+  .acc .head > .plus { grid-column: 2; grid-row: 1 / span 2; }
   .acc .inner { grid-template-columns: 1fr; }
   .acc .inner p { grid-column: 1; }
   .foot-row { flex-wrap: wrap; }
   .state { display: none; }
+  /* No plane on small screens, so no impact either: the footer just fills up. */
+  footer { --ix: 50%; }
+  footer.crashed::after, footer.crashed .shard, footer.crashed .inner { animation: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

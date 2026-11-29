@@ -140,6 +140,14 @@ for (let i = 0; i < 14; i++) {
   footer.append(shard);
 }
 function flyPlane() {
+  // Small screens: no plane. The footer simply floods with colour when it comes into view.
+  if (vw < 760) {
+    plane.style.opacity = 0;
+    tail.style.opacity = 0;
+    sky.classList.remove('stuck', 'front');
+    footer.classList.toggle('crashed', footer.getBoundingClientRect().top < innerHeight * 0.7);
+    return false;
+  }
   const target = clamp((scrollY - flightStart) / (flightEnd - flightStart));
   progress += (target - progress) * 0.16;
   const visible = progress > 0.001;
