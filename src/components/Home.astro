@@ -99,7 +99,7 @@ const marquee = [...t.marquee, ...t.marquee];
               <div class="body" id={`p-${i}`}><div><div class="inner">
                 <p>{p.text}</p>
                 <span class="label">{p.stack}</span>
-                <a class="visit" href={p.url} rel="noopener" aria-label={p.visitLabel}>{t.work.visit} ↗</a>
+                <a class="visit" href={p.url} target="_blank" rel="noopener" aria-label={`${p.visitLabel} ${t.footer.newTab}`}>{t.work.visit} ↗</a>
               </div></div></div>
             </li>
           ))}
