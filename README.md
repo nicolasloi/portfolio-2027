@@ -28,7 +28,7 @@ The portfolio of Nicolas Loison, fullstack web developer in Lausanne, Switzerlan
 | Styles | Plain CSS, one file, inlined in the HTML at build time |
 | Scripts | Vanilla JavaScript (canvas and SVG) |
 | Fonts | Archivo, Inter Tight and DM Mono via [Fontsource](https://fontsource.org) |
-| Tooling | Node.js 24, pnpm |
+| Tooling | Node.js 24, pnpm, GitHub Actions |
 | Hosting | Infomaniak, Apache shared hosting |
 
 ## Getting started
@@ -82,11 +82,22 @@ The project colour becomes the colour of the site on hover, so pick a light one:
 
 ## Deployment
 
-The site is deployed on Infomaniak shared hosting.
+The site is deployed on Infomaniak shared hosting by a GitHub Actions workflow, [`deploy.yml`](.github/workflows/deploy.yml).
 
-1. Run `pnpm build`.
-2. Upload **the content** of `dist/` to the root of the site over SFTP, hidden files included (the `.htaccess` is one of them).
-3. Enable the SSL certificate in the Infomaniak manager.
+- Every push and pull request builds the site.
+- A push to `main` also uploads `dist/` to the hosting with `rsync` over SSH.
+
+The upload relies on the repository settings (Settings → Secrets and variables → Actions):
+
+| Kind | Name | Value |
+|---|---|---|
+| Variable | `DEPLOY_ENABLED` | `true` |
+| Secret | `SSH_HOST` | SSH host of the hosting |
+| Secret | `SSH_USER` | SSH user |
+| Secret | `SSH_PRIVATE_KEY` | Private key whose public key is authorised on the hosting |
+| Secret | `REMOTE_PATH` | Absolute path of the site folder on the server |
+
+The workflow never deletes anything on the server. To deploy by hand instead, run `pnpm build` and upload the content of `dist/`, hidden files included.
 
 The [`.htaccess`](public/.htaccess) redirects to `https://nicolasloison.ch` (without `www`), enables compression and sets the cache headers for static files.
 
