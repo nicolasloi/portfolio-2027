@@ -37,9 +37,10 @@ ul { list-style: none; padding: 0; }
 #plane .w2 { fill: color-mix(in srgb, var(--accent) 68%, #000); }
 #plane .w3 { fill: color-mix(in srgb, var(--accent) 45%, #000); }
 #sky.stuck #plane .bob { animation: impact .6s var(--ease) 1; }
-#sky.stuck #plane .w1 { fill: var(--bg); }
-#sky.stuck #plane .w2 { fill: #2a2a2e; }
-#sky.stuck #plane .w3 { fill: #000; }
+/* Crashed: light paper, so the half that sticks out above the footer stays visible on the dark page. */
+#sky.stuck #plane .w1 { fill: var(--fg); }
+#sky.stuck #plane .w2 { fill: color-mix(in srgb, var(--fg) 74%, #000); }
+#sky.stuck #plane .w3 { fill: color-mix(in srgb, var(--fg) 50%, #000); }
 #sky.stuck #tail { opacity: 0; }
 @keyframes impact { 0% { transform: translateX(10px) scaleX(.72); } 30% { transform: rotate(11deg); } 60% { transform: rotate(-6deg); } 85% { transform: rotate(2deg); } }
 
