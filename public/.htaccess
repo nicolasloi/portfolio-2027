@@ -28,3 +28,6 @@ ErrorDocument 404 /404.html
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
+
+# Serve text files (robots.txt, llms.txt) as UTF-8, so accented names display correctly.
+AddCharset utf-8 .txt
