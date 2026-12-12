@@ -55,7 +55,7 @@ The site then runs on `http://localhost:4321`.
 
 ```text
 ├── public/                 Files copied as is: favicons, share image, robots.txt, .htaccess
-├── logo/                   Logo sources, favicons and profile pictures
+├── logo/                   Logo source, profile pictures and LinkedIn banner
 └── src/
     ├── content.ts          All the copy, projects and links, in French and English
     ├── layouts/Base.astro  <head>, SEO, structured data, fonts
