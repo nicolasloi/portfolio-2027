@@ -74,6 +74,9 @@ h1 .line + .line { text-align: right; }
 .l { display: inline-block; text-align: center; --p: 0; font-variation-settings: "wdth" 62, "wght" calc(900 - var(--p) * 750);
   color: color-mix(in srgb, var(--accent) calc(var(--p) * 100%), var(--fg)); transition: font-variation-settings .25s ease-out, color .25s; }
 .li { display: inline-block; animation: rise .9s var(--ease) both; animation-delay: calc(var(--i) * 45ms + 100ms); }
+/* Until the display font is loaded, the letters stay hidden and their entrance waits (see Base.astro). */
+.js:not(.fonts) h1 .line { visibility: hidden; }
+.js:not(.fonts) .li { animation: none; }
 @keyframes rise { from { transform: translateY(60%) rotate(6deg); opacity: 0; } }
 .hero-bottom { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; }
 .pitch { max-width: 30ch; font-size: clamp(20px, 2.1vw, 32px); line-height: 1.22; letter-spacing: -.01em; }

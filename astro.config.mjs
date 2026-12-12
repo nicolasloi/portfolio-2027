@@ -9,7 +9,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/404'),
-      i18n: { defaultLocale: 'fr', locales: { fr: 'fr-CH', en: 'en' } },
+      i18n: { defaultLocale: 'fr', locales: { fr: 'fr', en: 'en' } },
     }),
   ],
 });

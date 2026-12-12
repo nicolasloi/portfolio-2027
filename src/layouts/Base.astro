@@ -3,6 +3,7 @@ import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource-variable/inter-tight';
 import '@fontsource/dm-mono/400.css';
 import '../styles/global.css';
+import displayFont from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import { content, site, type Lang } from '../content';
 
 interface Props { lang: Lang; title?: string; description?: string; noindex?: boolean; paths?: { fr: string; en: string } }
@@ -20,11 +21,12 @@ const jsonLd = {
       '@id': `${site.url}/#nicolas`,
       name: site.name,
       jobTitle: t.jobTitle,
+      description: t.description,
       url: `${site.url}/`,
       email: `mailto:${site.email}`,
       image: `${site.url}/og.png`,
       address: { '@type': 'PostalAddress', addressLocality: 'Lausanne', addressRegion: 'VD', addressCountry: 'CH' },
-      knowsAbout: ['Laravel', 'Filament', 'Nuxt', 'SEO'],
+      knowsAbout: ['Laravel', 'Nuxt', 'Next.js', 'WordPress', 'SEO'],
       knowsLanguage: ['fr', 'en'],
       sameAs: [site.linkedin, site.github],
     },
@@ -36,6 +38,17 @@ const jsonLd = {
       inLanguage: ['fr-CH', 'en'],
       publisher: { '@id': `${site.url}/#nicolas` },
     },
+    // Home page only: the projects, so search and answer engines can tie them to their author.
+    ...(title ? [] : [{
+      '@type': 'ItemList',
+      '@id': `${site.url}${t.path}#work`,
+      name: t.work.title,
+      itemListElement: t.work.items.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: { '@type': 'WebSite', name: p.name, url: p.url, description: p.text, contributor: { '@id': `${site.url}/#nicolas` } },
+      })),
+    }]),
   ],
 };
 ---
@@ -75,7 +88,17 @@ const jsonLd = {
     <link rel="manifest" href="/site.webmanifest" />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    {/* The name is set in the display font: fetch it early, and only show the letters once it is there,
+        so they do not jump from the fallback font to the real one. */}
+    <link rel="preload" as="font" type="font/woff2" href={displayFont} crossorigin />
+    <script is:inline>
+      (function (root) {
+        root.classList.add('js');
+        var ready = function () { root.classList.add('fonts'); };
+        document.fonts.load('900 1em "Archivo Variable"').then(ready, ready);
+        setTimeout(ready, 2500);
+      })(document.documentElement);
+    </script>
     {/* Matomo, without cookies. Only in the production build, so local visits are not counted. */}
     {import.meta.env.PROD && (
       <script is:inline define:vars={{ matomo: site.matomo }}>
