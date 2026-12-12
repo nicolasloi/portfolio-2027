@@ -28,9 +28,9 @@ export const content = {
     path: '/',
     locale: 'fr_CH',
     htmlLang: 'fr-CH',
-    title: 'Nicolas Loison · Développeur web fullstack à Lausanne (Laravel, Nuxt)',
+    title: 'Nicolas Loison · Développeur web fullstack à Lausanne',
     description:
-      'Développeur web fullstack à Lausanne. Je crée et je fais évoluer des sites et des applications sur mesure avec Laravel, Filament et Nuxt. Disponible pour de nouveaux projets.',
+      'Développeur web fullstack à Lausanne. Je crée et je fais évoluer des sites et des applications sur mesure avec Laravel, Nuxt, Next.js et WordPress. Disponible pour de nouveaux projets.',
     skip: 'Aller au contenu',
     home: 'Nicolas Loison, accueil',
     nav: { label: 'Navigation principale', work: 'Projets', about: 'À propos', contact: 'Contact', lang: 'Langue' },
@@ -59,7 +59,7 @@ export const content = {
       place: 'Lausanne',
       statement: "Du backend à l'interface, je m'occupe de tout.",
       paragraphs: [
-        'Je suis Nicolas Loison, développeur web fullstack à Lausanne. Je conçois et je développe des sites et des applications métier, backend compris, le plus souvent avec Laravel.',
+        'Je suis Nicolas Loison, développeur web fullstack aux alentours de Lausanne. Je conçois et je développe des sites et des applications métier, backend compris, avec les outils adaptés à chaque projet.',
         "Je reprends aussi des sites existants : maintenance, nouvelles fonctionnalités, performance et référencement (SEO). Je travaille avec des entreprises et des institutions de toute la Suisse romande.",
       ],
       services: { title: 'Ce que je fais', items: ['Création de sites', 'Applications sur mesure', 'Maintenance et évolutions', 'SEO et performance'] },
@@ -96,9 +96,9 @@ export const content = {
     path: '/en/',
     locale: 'en_US',
     htmlLang: 'en',
-    title: 'Nicolas Loison · Fullstack web developer in Lausanne (Laravel, Nuxt)',
+    title: 'Nicolas Loison · Fullstack web developer in Lausanne',
     description:
-      'Fullstack web developer based in Lausanne, Switzerland. I build and maintain custom websites and web applications with Laravel, Filament and Nuxt. Available for new projects.',
+      'Fullstack web developer based in Lausanne, Switzerland. I build and maintain custom websites and web applications with Laravel, Nuxt, Next.js and WordPress. Available for new projects.',
     skip: 'Skip to content',
     home: 'Nicolas Loison, home',
     nav: { label: 'Main navigation', work: 'Work', about: 'About', contact: 'Contact', lang: 'Language' },
@@ -127,7 +127,7 @@ export const content = {
       place: 'Lausanne',
       statement: 'From the backend to the interface, I handle it all.',
       paragraphs: [
-        'I am Nicolas Loison, a fullstack web developer based in Lausanne. I design and build websites and business applications, backend included, most often with Laravel.',
+        'I am Nicolas Loison, a fullstack web developer based near Lausanne. I design and build websites and business applications, backend included, with the tools that fit each project.',
         'I also take over existing websites: maintenance, new features, performance and SEO. I work with companies and institutions across French-speaking Switzerland.',
       ],
       services: { title: 'What I do', items: ['Website builds', 'Custom applications', 'Maintenance and new features', 'SEO and performance'] },
